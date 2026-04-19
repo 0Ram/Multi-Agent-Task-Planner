@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Plan {
+  id        String   @id @default(uuid())
+  goal      String
+  status    String   @default("thinking")
+  critique  String?
+  reasoning String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tasks     Task[]
+}
+
+model Task {
+  id           String   @id @default(uuid())
+  title        String
+  description  String
+  estimate     String
+  priority     String
+  status       String   @default("todo")
+  dependencies String
+  planId       String
+  plan         Plan     @relation(fields: [planId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
